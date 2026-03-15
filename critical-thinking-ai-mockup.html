@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThinkPath AI - Clickable Mockup</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --good: #059669;
+      --warn: #d97706;
+      --soft: #eff6ff;
+      --soft-2: #f9fafb;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 30%, #f8fafc 100%);
+      color: var(--text);
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229,231,235,0.8);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: white;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .page {
+      display: none;
+      padding: 28px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page.active { display: block; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .hero-card {
+      padding: 34px;
+      background: radial-gradient(circle at top left, #dbeafe 0%, #ffffff 42%, #ffffff 100%);
+    }
+
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 { font-size: 3rem; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 14px; }
+    h2 { font-size: 1.7rem; letter-spacing: -0.03em; margin-bottom: 10px; }
+    h3 { font-size: 1.08rem; margin-bottom: 10px; }
+    p { color: var(--muted); line-height: 1.55; }
+
+    .pill-row, .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid #c7d2fe;
+    }
+
+    button, .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      transition: 0.18s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-2); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-secondary:hover { background: #dbeafe; }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-small {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .stat {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--soft-2);
+      border: 1px solid var(--line);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .muted { color: var(--muted); }
+    .good { color: var(--good); }
+    .warn { color: var(--warn); }
+
+    .role-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+    .role-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      background: white;
+      transition: 0.18s ease;
+    }
+    .role-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      min-height: calc(100vh - 130px);
+    }
+
+    .sidebar {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      height: fit-content;
+      position: sticky;
+      top: 92px;
+    }
+
+    .sidebar h3 { margin-bottom: 14px; }
+
+    .nav-link {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 12px 13px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .nav-link:hover, .nav-link.active-link {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+
+    .content-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .class-item, .activity-item, .child-item, .assignment-item, .resource-item {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .list-stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .badge.blue { background: #dbeafe; color: #1d4ed8; }
+    .badge.green { background: #d1fae5; color: #047857; }
+    .badge.orange { background: #ffedd5; color: #c2410c; }
+    .badge.red { background: #fee2e2; color: #b91c1c; }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toggle {
+      width: 56px;
+      height: 32px;
+      border-radius: 999px;
+      background: #d1d5db;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: #fff;
+      border-radius: 50%;
+      top: 4px;
+      left: 4px;
+      transition: 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .toggle.on { background: var(--primary); }
+    .toggle.on::after { left: 28px; }
+
+    .chat-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 18px;
+      min-height: calc(100vh - 130px);
+    }
+
+    .chat-panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 720px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #ffffff, #fbfdff);
+    }
+
+    .messages {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      background: linear-gradient(180deg, #fbfdff 0%, #f8fbff 100%);
+      overflow-y: auto;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      line-height: 1.5;
+      border: 1px solid var(--line);
+      white-space: pre-line;
+    }
+
+    .message.ai {
+      background: white;
+      align-self: flex-start;
+    }
+
+    .message.user {
+      background: #dbeafe;
+      border-color: #bfdbfe;
+      align-self: flex-end;
+    }
+
+    .hint-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 18px 16px;
+      background: #f8fbff;
+    }
+
+    .input-row {
+      border-top: 1px solid var(--line);
+      background: white;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+    }
+
+    textarea {
+      flex: 1;
+      min-height: 58px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      padding: 14px;
+      font: inherit;
+      resize: vertical;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mini-card {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #7c3aed);
+      border-radius: 999px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 20px 24px 30px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #111827;
+      color: white;
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1050px) {
+      .hero,
+      .dashboard-layout,
+      .chat-shell,
+      .grid-4,
+      .grid-3,
+      .role-cards { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">TP</div>
+        <div>
+          <div>ThinkPath AI</div>
+          <div class="muted" style="font-size: 0.88rem; font-weight: 600;">Critical-thinking-first classroom assistant</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost btn-small" data-page="landing">Home</button>
+        <button class="btn btn-ghost btn-small" data-page="teacher">Teacher</button>
+        <button class="btn btn-ghost btn-small" data-page="parent">Parent</button>
+        <button class="btn btn-ghost btn-small" data-page="student">Student</button>
+      </div>
+    </div>
+
+    <section class="page active" id="landing">
+      <div class="hero">
+        <div class="card hero-card">
+          <div class="pill-row" style="margin-bottom: 18px;">
+            <span class="pill">Guided instead of giving answers</span>
+            <span class="pill">Teacher + Parent controls</span>
+            <span class="pill">Built for K-12 and post-secondary</span>
+          </div>
+          <h1>An AI tutor that helps students <span style="color: var(--primary);">think</span>, not just submit.</h1>
+          <p>
+            This mockup shows a classroom-based AI platform where teachers invite parents, parents manage their child's access,
+            and students use a chat interface that prioritizes hints, reflection, and step-by-step reasoning over instant answers.
+          </p>
+          <div class="button-row" style="margin: 24px 0 10px;">
+            <button class="btn btn-primary" data-page="teacher">Explore Teacher Flow</button>
+            <button class="btn btn-secondary" data-page="student">Try Student Chat</button>
+          </div>
+          <p class="muted">Suggested positioning: a Socratic AI layer for homework, classwork, and at-home support.</p>
+        </div>
+
+        <div class="card">
+          <h2>How the ecosystem works</h2>
+          <div class="list-stack">
+            <div class="class-item">
+              <div>
+                <strong>1. Teacher creates a classroom</strong>
+                <div class="muted">Sets grade, subject, hint rules, and answer restrictions.</div>
+              </div>
+              <span class="badge blue">Teacher</span>
+            </div>
+            <div class="class-item">
+              <div>
+                <strong>2. Parents join the classroom</strong>
+                <div class="muted">They create and supervise student accounts from home.</div>
+              </div>
+              <span class="badge green">Parent</span>
+            </div>
+            <div class="class-item">
+              <div>
+                <strong>3. Student uses the AI tutor</strong>
+                <div class="muted">The AI gives hints, asks questions, and tracks independent thinking.</div>
+              </div>
+              <span class="badge orange">Student</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px;" class="grid-3">
+        <div class="card stat">
+          <div class="stat-number">0</div>
+          <div><strong>Direct answers by default</strong></div>
+          <div class="muted">The app is designed to guide reasoning first.</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-number">3</div>
+          <div><strong>Core roles</strong></div>
+          <div class="muted">Teacher, Parent, and Student all have different permissions.</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-number">1</div>
+          <div><strong>Shared learning environment</strong></div>
+          <div class="muted">Home and school stay connected through the same classroom.</div>
+        </div>
+      </div>
+
+      <div class="role-cards">
+        <div class="role-card">
+          <h3>Teacher goals</h3>
+          <p>See whether students are thinking independently, what concepts they are stuck on, and how often hints are used.</p>
+          <button class="btn btn-secondary" data-page="teacher">Open Teacher Dashboard</button>
+        </div>
+        <div class="role-card">
+          <h3>Parent goals</h3>
+          <p>Monitor AI usage at home, enable homework mode, set time limits, and make sure the tool is being used properly.</p>
+          <button class="btn btn-secondary" data-page="parent">Open Parent Dashboard</button>
+        </div>
+        <div class="role-card">
+          <h3>Student goals</h3>
+          <p>Work through problems with guided prompts, similar examples, concept explanations, and reflection questions.</p>
+          <button class="btn btn-secondary" data-page="student">Open Student Experience</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="teacher">
+      <div class="dashboard-layout">
+        <aside class="sidebar">
+          <h3>Teacher Menu</h3>
+          <button class="nav-link active-link">Dashboard</button>
+          <button class="nav-link">Classrooms</button>
+          <button class="nav-link">Assignments</button>
+          <button class="nav-link">AI Rules</button>
+          <button class="nav-link">Parent Invites</button>
+          <button class="nav-link">Student Insights</button>
+          <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+          <button class="btn btn-primary" id="inviteParentsBtn">Invite Parents</button>
+        </aside>
+
+        <div class="content-stack">
+          <div class="card">
+            <div class="section-title">
+              <div>
+                <h2>Teacher Dashboard</h2>
+                <p>Mrs. Patel · Grade 8 Math · Critical Thinking Mode enabled</p>
+              </div>
+              <div class="button-row">
+                <button class="btn btn-secondary btn-small" id="newAssignmentBtn">Create Assignment</button>
+                <button class="btn btn-primary btn-small" id="newClassBtn">Create Classroom</button>
+              </div>
+            </div>
+            <div class="grid-4">
+              <div class="stat">
+                <div class="stat-number">3</div>
+                <div><strong>Active classrooms</strong></div>
+                <div class="muted">Math 8A, Math 8B, Homework Support</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">84%</div>
+                <div><strong>Independent solves</strong></div>
+                <div class="muted">Students solved with hints, not answers.</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">2.1</div>
+                <div><strong>Avg. hints used</strong></div>
+                <div class="muted">Per assignment attempt</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">Fractions</div>
+                <div><strong>Most difficult concept</strong></div>
+                <div class="muted">Needs targeted practice this week</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-title">
+                <h3>Your Classrooms</h3>
+                <button class="btn btn-ghost btn-small" data-page="teacher-classroom">Open Math 8A</button>
+              </div>
+              <div class="list-stack">
+                <div class="class-item">
+                  <div>
+                    <strong>Math 8A</strong>
+                    <div class="muted">24 students · 19 parents connected</div>
+                  </div>
+                  <span class="badge blue">Primary class</span>
+                </div>
+                <div class="class-item">
+                  <div>
+                    <strong>Math 8B</strong>
+                    <div class="muted">26 students · 20 parents connected</div>
+                  </div>
+                  <span class="badge">Live</span>
+                </div>
+                <div class="class-item">
+                  <div>
+                    <strong>Homework Support</strong>
+                    <div class="muted">Mixed support room · after school</div>
+                  </div>
+                  <span class="badge orange">Optional</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <h3>AI Classroom Rules</h3>
+                <span class="badge green">Active</span>
+              </div>
+              <div class="list-stack">
+                <div class="class-item">
+                  <div>
+                    <strong>Direct answer mode</strong>
+                    <div class="muted">Disabled for all graded assignments</div>
+                  </div>
+                  <span class="badge red">Off</span>
+                </div>
+                <div class="class-item">
+                  <div>
+                    <strong>Hint ladder</strong>
+                    <div class="muted">Students must use Hint 1 before Hint 2</div>
+                  </div>
+                  <span class="badge green">On</span>
+                </div>
+                <div class="class-item">
+                  <div>
+                    <strong>Reflection prompt</strong>
+                    <div class="muted">Required after every completed session</div>
+                  </div>
+                  <span class="badge green">On</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <h3>Recent Student AI Activity</h3>
+              <button class="btn btn-secondary btn-small" data-page="student">Preview Student View</button>
+            </div>
+            <div class="list-stack">
+              <div class="activity-item">
+                <div>
+                  <strong>Emma</strong>
+                  <div class="muted">Asked for help solving two-step equations · solved independently</div>
+                </div>
+                <span class="badge green">4 min ago</span>
+              </div>
+              <div class="activity-item">
+                <div>
+                  <strong>Lucas</strong>
+                  <div class="muted">Used three hints on fractions · needs review packet</div>
+                </div>
+                <span class="badge orange">12 min ago</span>
+              </div>
+              <div class="activity-item">
+                <div>
+                  <strong>Sophia</strong>
+                  <div class="muted">Asked concept question about slope · reflection submitted</div>
+                </div>
+                <span class="badge blue">25 min ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="teacher-classroom">
+      <div class="dashboard-layout">
+        <aside class="sidebar">
+          <h3>Math 8A</h3>
+          <button class="nav-link active-link">Overview</button>
+          <button class="nav-link">Students</button>
+          <button class="nav-link">Parents</button>
+          <button class="nav-link">Assignments</button>
+          <button class="nav-link">AI Logs</button>
+          <button class="nav-link">Settings</button>
+          <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+          <button class="btn btn-ghost" data-page="teacher">← Back to Dashboard</button>
+        </aside>
+
+        <div class="content-stack">
+          <div class="card">
+            <div class="section-title">
+              <div>
+                <h2>Math 8A Classroom</h2>
+                <p>24 students · 19 parents connected · Answer mode off for graded work</p>
+              </div>
+              <div class="button-row">
+                <button class="btn btn-secondary btn-small" id="copyInviteBtn">Copy Invite Link</button>
+                <button class="btn btn-primary btn-small">Add Assignment</button>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="mini-card">
+                <strong>Invite Status</strong>
+                <p>79% of families have joined the classroom.</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:79%"></div></div>
+              </div>
+              <div class="mini-card">
+                <strong>Critical Thinking Score</strong>
+                <p>Average class score is trending up this month.</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:86%"></div></div>
+              </div>
+              <div class="mini-card">
+                <strong>Most-used support tool</strong>
+                <p>“Break into steps” is used more than “Explain concept.”</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Parent Connections</h3>
+              <div class="list-stack">
+                <div class="child-item"><div><strong>Daniel B.</strong><div class="muted">Parent linked · Homework mode on</div></div><span class="badge green">Connected</span></div>
+                <div class="child-item"><div><strong>Emma K.</strong><div class="muted">Parent linked · Weekly digest enabled</div></div><span class="badge green">Connected</span></div>
+                <div class="child-item"><div><strong>Logan P.</strong><div class="muted">Invite sent · awaiting parent sign-up</div></div><span class="badge orange">Pending</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Assignments</h3>
+              <div class="list-stack">
+                <div class="assignment-item"><div><strong>Two-Step Equations Practice</strong><div class="muted">Due tomorrow · AI answers blocked</div></div><span class="badge blue">Live</span></div>
+                <div class="assignment-item"><div><strong>Fractions Review</strong><div class="muted">Scaffolded hints required</div></div><span class="badge orange">Needs support</span></div>
+                <div class="assignment-item"><div><strong>Reflection Journal</strong><div class="muted">Students explain how they solved one problem</div></div><span class="badge green">Tracked</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="parent">
+      <div class="dashboard-layout">
+        <aside class="sidebar">
+          <h3>Parent Menu</h3>
+          <button class="nav-link active-link">Dashboard</button>
+          <button class="nav-link">My Child</button>
+          <button class="nav-link">Parental Controls</button>
+          <button class="nav-link">Usage Reports</button>
+          <button class="nav-link">Teacher Messages</button>
+          <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+          <button class="btn btn-primary" id="createChildBtn">Create Child Account</button>
+        </aside>
+
+        <div class="content-stack">
+          <div class="card">
+            <div class="section-title">
+              <div>
+                <h2>Parent Dashboard</h2>
+                <p>Welcome back, Mr. Banger · Connected to Math 8A classroom</p>
+              </div>
+              <button class="btn btn-secondary btn-small" data-page="student">See Student Experience</button>
+            </div>
+            <div class="grid-4">
+              <div class="stat">
+                <div class="stat-number">42 min</div>
+                <div><strong>AI use today</strong></div>
+                <div class="muted">Mostly homework help</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">6</div>
+                <div><strong>Problems attempted</strong></div>
+                <div class="muted">5 solved independently</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">Homework</div>
+                <div><strong>Current mode</strong></div>
+                <div class="muted">Non-school chat is restricted</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">2</div>
+                <div><strong>Teacher notices</strong></div>
+                <div class="muted">One new assignment reminder</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-title">
+                <h3>Parental Controls</h3>
+                <span class="badge blue">Live controls</span>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <strong>Homework mode only</strong>
+                  <div class="muted">Restrict usage to class-related tasks</div>
+                </div>
+                <div class="toggle on" data-toggle></div>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <strong>Block direct answers</strong>
+                  <div class="muted">AI must guide instead of answer</div>
+                </div>
+                <div class="toggle on" data-toggle></div>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <strong>Send weekly digest</strong>
+                  <div class="muted">Email a summary of activity and progress</div>
+                </div>
+                <div class="toggle on" data-toggle></div>
+              </div>
+              <div class="switch-row" style="border-bottom:none;">
+                <div>
+                  <strong>Allow photo homework scan</strong>
+                  <div class="muted">Lets student upload a worksheet or problem image</div>
+                </div>
+                <div class="toggle" data-toggle></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <h3>Child Account</h3>
+                <span class="badge green">Active</span>
+              </div>
+              <div class="list-stack">
+                <div class="child-item">
+                  <div>
+                    <strong>Daniel Banger</strong>
+                    <div class="muted">Grade 8 · Linked to Math 8A</div>
+                  </div>
+                  <span class="badge green">Protected</span>
+                </div>
+                <div class="child-item">
+                  <div>
+                    <strong>Time limit</strong>
+                    <div class="muted">45 minutes on school nights</div>
+                  </div>
+                  <span class="badge blue">Editable</span>
+                </div>
+                <div class="child-item">
+                  <div>
+                    <strong>Current focus</strong>
+                    <div class="muted">Two-step equations and fractions</div>
+                  </div>
+                  <span class="badge orange">In progress</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <h3>Recent AI Sessions</h3>
+              <button class="btn btn-ghost btn-small" id="downloadReportBtn">Download Report</button>
+            </div>
+            <div class="list-stack">
+              <div class="activity-item">
+                <div>
+                  <strong>How do I solve 3x + 5 = 20?</strong>
+                  <div class="muted">AI asked Daniel to isolate the variable and choose the right operation.</div>
+                </div>
+                <span class="badge green">Solved independently</span>
+              </div>
+              <div class="activity-item">
+                <div>
+                  <strong>Fractions review worksheet</strong>
+                  <div class="muted">AI used two hints and one similar example.</div>
+                </div>
+                <span class="badge orange">Needs reinforcement</span>
+              </div>
+              <div class="activity-item">
+                <div>
+                  <strong>Reflection response</strong>
+                  <div class="muted">“I moved the +5 first because I wanted x by itself.”</div>
+                </div>
+                <span class="badge blue">Submitted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="student">
+      <div class="chat-shell">
+        <aside class="sidebar">
+          <h3>Student Workspace</h3>
+          <button class="nav-link active-link">AI Tutor</button>
+          <button class="nav-link">Homework</button>
+          <button class="nav-link">Practice</button>
+          <button class="nav-link">Progress</button>
+          <button class="nav-link">Reflection Log</button>
+          <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+          <div class="mini-card" style="background:#f8fbff;">
+            <strong>Current mode</strong>
+            <p style="margin:8px 0 0;">Teacher and parent have direct answers turned off.</p>
+            <span class="badge green">Critical Thinking Mode</span>
+          </div>
+          <div class="mini-card" style="margin-top: 14px;">
+            <strong>Quick tools</strong>
+            <div class="button-row" style="margin-top: 12px;">
+              <button class="btn btn-secondary btn-small" id="scanHomeworkBtn">Scan Homework</button>
+              <button class="btn btn-ghost btn-small" id="loadExampleBtn">Load Example Problem</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <h2 style="margin-bottom: 4px;">ThinkPath AI Tutor</h2>
+              <p style="margin-bottom: 0;">Ask for help and the AI will guide you without doing the thinking for you.</p>
+            </div>
+            <span class="badge blue">Grade 8 Math</span>
+          </div>
+
+          <div class="messages" id="messages">
+            <div class="message ai">Hi Daniel. I’m here to help you work through your homework.
+
+I won’t just give the answer. I’ll ask questions, give hints, and help you solve it yourself.</div>
+            <div class="message ai">Try a question like:
+• “How do I solve 3x + 5 = 20?”
+• “Explain fractions in a simple way”
+• “Give me a similar example”</div>
+          </div>
+
+          <div class="hint-row">
+            <button class="btn btn-secondary btn-small hint-btn" data-hint="hint1">Hint</button>
+            <button class="btn btn-secondary btn-small hint-btn" data-hint="steps">Break into steps</button>
+            <button class="btn btn-secondary btn-small hint-btn" data-hint="concept">Explain concept</button>
+            <button class="btn btn-secondary btn-small hint-btn" data-hint="example">Show similar example</button>
+            <button class="btn btn-ghost btn-small" id="reflectBtn">Reflection prompt</button>
+          </div>
+
+          <div class="input-row">
+            <textarea id="studentInput" placeholder="Ask your homework question here..."></textarea>
+            <button class="btn btn-primary" id="sendBtn">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Click through the screens to experience the concept. This is a front-end mockup only, but it is structured like a product demo you could expand into a full MVP.
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const navButtons = document.querySelectorAll('[data-page]');
+    const toast = document.getElementById('toast');
+    const messages = document.getElementById('messages');
+    const studentInput = document.getElementById('studentInput');
+
+    function showPage(pageId) {
+      pages.forEach(page => page.classList.toggle('active', page.id === pageId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => showPage(btn.dataset.page));
+    });
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function addMessage(type, text) {
+      const el = document.createElement('div');
+      el.className = `message ${type}`;
+      el.textContent = text;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function aiRespond(input) {
+      const cleaned = input.toLowerCase();
+
+      if (cleaned.includes('3x + 5 = 20') || cleaned.includes('solve') || cleaned.includes('equation')) {
+        addMessage('ai', 'Let\'s break it down together.\n\nWhat part should we isolate first if we want to get x by itself?');
+        return;
+      }
+
+      if (cleaned.includes('fractions')) {
+        addMessage('ai', 'Before we add or subtract fractions, what do we need to check first?\n\nThink about the bottom numbers.');
+        return;
+      }
+
+      if (cleaned.includes('capital of france') || cleaned.includes('paris')) {
+        addMessage('ai', 'Think about the city with the Eiffel Tower. What city is that, and what role does it have in France?');
+        return;
+      }
+
+      if (cleaned.includes('help') || cleaned.includes('homework')) {
+        addMessage('ai', 'Sure. Start by telling me the exact question or paste the problem you are working on.');
+        return;
+      }
+
+      addMessage('ai', 'I can help with that. First, tell me what you already know, or what part feels confusing. That will help me guide you instead of just telling you.');
+    }
+
+    document.getElementById('sendBtn').addEventListener('click', () => {
+      const text = studentInput.value.trim();
+      if (!text) return;
+      addMessage('user', text);
+      studentInput.value = '';
+      setTimeout(() => aiRespond(text), 300);
+    });
+
+    studentInput.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        document.getElementById('sendBtn').click();
+      }
+    });
+
+    document.querySelectorAll('.hint-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.hint;
+        if (type === 'hint1') {
+          addMessage('ai', 'Hint: focus on removing the +5 first. Ask yourself: what operation would undo it?');
+        } else if (type === 'steps') {
+          addMessage('ai', 'Step 1: Remove anything attached to x that is outside the multiplication.\nStep 2: Once x is by itself except for a coefficient, undo that coefficient.\nStep 3: Check your answer by plugging it back in.');
+        } else if (type === 'concept') {
+          addMessage('ai', 'Concept idea: solving an equation means keeping both sides balanced while undoing operations one at a time.');
+        } else if (type === 'example') {
+          addMessage('ai', 'Similar example: solve 2x + 4 = 12.\n\nWhat would you remove first, and why?');
+        }
+      });
+    });
+
+    document.getElementById('reflectBtn').addEventListener('click', () => {
+      addMessage('ai', 'Reflection prompt: In one sentence, explain why your first step made sense. What were you trying to isolate or simplify?');
+    });
+
+    document.getElementById('loadExampleBtn').addEventListener('click', () => {
+      studentInput.value = 'How do I solve 3x + 5 = 20?';
+      showToast('Example problem loaded into the chat box.');
+    });
+
+    document.getElementById('scanHomeworkBtn').addEventListener('click', () => {
+      addMessage('ai', 'Homework scan mockup: Photo received.\n\nI identified a two-step equation worksheet. Which question would you like to start with?');
+    });
+
+    document.querySelectorAll('[data-toggle]').forEach(toggle => {
+      toggle.addEventListener('click', () => toggle.classList.toggle('on'));
+    });
+
+    document.getElementById('inviteParentsBtn').addEventListener('click', () => showToast('Parent invite link generated and ready to send.'));
+    document.getElementById('newAssignmentBtn').addEventListener('click', () => showToast('New assignment draft created.'));
+    document.getElementById('newClassBtn').addEventListener('click', () => showToast('New classroom setup started.'));
+    document.getElementById('copyInviteBtn').addEventListener('click', async () => {
+      const text = 'https://thinkpath.ai/invite/math8a-demo';
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Invite link copied.');
+      } catch {
+        showToast('Invite link ready: thinkpath.ai/invite/math8a-demo');
+      }
+    });
+    document.getElementById('createChildBtn').addEventListener('click', () => showToast('Child account creation flow opened.'));
+    document.getElementById('downloadReportBtn').addEventListener('click', () => showToast('Mock usage report downloaded.'));
+  </script>
+</body>
+</html>
